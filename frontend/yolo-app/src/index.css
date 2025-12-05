@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+    --background: 220 20% 10%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 18% 14%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 18% 14%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 175 80% 50%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 175 60% 40%;
+    --accent-foreground: 210 20% 95%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 210 20% 98%;
+
+    --success: 145 70% 45%;
+    --success-foreground: 220 20% 10%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 175 80% 50%;
+
+    --radius: 0.75rem;
+
+    --gradient-glow: radial-gradient(ellipse at center, hsl(175 80% 50% / 0.15) 0%, transparent 70%);
+    --shadow-glow: 0 0 30px hsl(175 80% 50% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 rounded-xl;
+    box-shadow: 0 8px 32px hsl(220 20% 5% / 0.4);
+  }
+
+  .control-bar {
+    @apply glass-panel px-6 py-4 flex items-center gap-4;
+  }
+
+  .video-container {
+    @apply relative rounded-xl overflow-hidden border-2 border-border;
+    box-shadow: 0 0 60px hsl(175 80% 50% / 0.1), 0 20px 60px hsl(220 20% 5% / 0.5);
+  }
+
+  .camera-off-overlay {
+    @apply absolute inset-0 z-10 flex items-center justify-center bg-muted;
+    background: linear-gradient(135deg, hsl(220 18% 12%) 0%, hsl(220 20% 8%) 100%);
+  }
+
+  .status-message {
+    @apply text-primary text-sm font-medium animate-pulse;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(175 80% 60%) 0%, hsl(175 60% 40%) 100%);
+  }
+}
